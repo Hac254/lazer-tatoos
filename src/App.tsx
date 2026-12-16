@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { AnimatePresence } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { FloatingActions } from './components/ui/FloatingActions';
 import { HomePage } from './pages/HomePage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -77,6 +78,7 @@ export function App() {
         {/* Luxury Studio Footer */}
         <Footer />
       </div>
+      <FloatingActions />
     </BrowserRouter>
   );
 }
