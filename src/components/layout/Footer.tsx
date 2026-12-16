@@ -107,7 +107,7 @@ export const Footer: React.FC = () => {
                 <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                   <MessageCircle className="w-4 h-4" />
                 </div>
-                <span className="font-sans">WhatsApp: {STUDIO_CONFIG.contact.displayPhone}</span>
+                <span className="font-sans">WhatsApp: {STUDIO_CONFIG.contact.whatsapp}</span>
               </a>
 
               <a
