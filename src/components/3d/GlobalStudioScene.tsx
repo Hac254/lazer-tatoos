@@ -4,6 +4,7 @@ import { Float, ContactShadows } from '@react-three/drei';
 import { useLocation } from 'react-router-dom';
 import * as THREE from 'three';
 import { TattooMachine3D } from './TattooMachine3D';
+import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 
 // Studio Atmospheric Floating Embers & Dust
 function StudioAtmosphereParticles({ count = 60 }) {
@@ -287,8 +288,9 @@ export const GlobalStudioScene: React.FC = () => {
         <div className="absolute w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] rounded-full bg-crimson/5 blur-[130px]" />
       </div>
 
-      <Canvas
-        camera={{ position: [0, 0.3, 6.2], fov: 42 }}
+      <WebGLErrorBoundary fallback={null}>
+        <Canvas
+          camera={{ position: [0, 0.3, 6.2], fov: 42 }}
         dpr={isMobile ? [1, 1.2] : [1, 1.8]}
         gl={{
           antialias: true,
@@ -314,7 +316,8 @@ export const GlobalStudioScene: React.FC = () => {
           far={4.2}
           color="#000000"
         />
-      </Canvas>
+        </Canvas>
+      </WebGLErrorBoundary>
     </div>
   );
 };
