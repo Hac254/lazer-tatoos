@@ -4,6 +4,7 @@ import { Float, ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 import { TattooMachine3D } from './TattooMachine3D';
 import { WebGLFallback } from './WebGLFallback';
+import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 
 // Studio Ambient Dust & Micro Embers
 function StudioAtmosphere({ count = 60 }) {
@@ -225,8 +226,9 @@ export const StudioCanvas: React.FC = () => {
         <div className="absolute w-40 sm:w-60 md:w-72 h-40 sm:h-60 md:h-72 rounded-full bg-crimson/15 blur-[60px] md:blur-[80px]" />
       </div>
 
-      <Canvas
-        camera={{ position: isMobile ? [0, 0.2, 6.4] : [0, 0.35, 5.8], fov: isMobile ? 46 : 42 }}
+      <WebGLErrorBoundary fallback={<WebGLFallback />}>
+        <Canvas
+          camera={{ position: isMobile ? [0, 0.2, 6.4] : [0, 0.35, 5.8], fov: isMobile ? 46 : 42 }}
         dpr={isMobile ? [1, 1.5] : [1, 2]}
         gl={{
           antialias: true,
@@ -252,7 +254,8 @@ export const StudioCanvas: React.FC = () => {
           far={4.2}
           color="#000000"
         />
-      </Canvas>
+        </Canvas>
+      </WebGLErrorBoundary>
 
       {/* Interactive Hint */}
       <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/12 text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-metal-400 pointer-events-none font-mono">
