@@ -9,7 +9,8 @@ export default defineConfig({
     open: true,
     host: true,
     allowedHosts: [
-      'sb-334ik4xjt8yi.vercel.run'
+      'sb-334ik4xjt8yi.vercel.run',
+      'sb-322wa2jigw4m.vercel.run'
     ]
   },
   build: {
