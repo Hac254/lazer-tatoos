@@ -63,7 +63,7 @@ export const Hero: React.FC = () => {
               </span>
             </motion.div>
 
-            {/* Brand Title: ARUN TATTOOS */}
+            {/* Studio wordmark */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -96,7 +96,7 @@ export const Hero: React.FC = () => {
               Specializing in custom tattoos, single-needle fine line work, bold blackwork, realism, and cover-ups. In-person tattoo sessions and consultations are conducted by appointment.
             </motion.p>
 
-            {/* CTA Buttons: BOOK A SESSION & EXPLORE ARUN TATTOOS */}
+            {/* Booking and studio exploration actions */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -117,7 +117,7 @@ export const Hero: React.FC = () => {
                 onClick={handleExplore}
                 className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-studio-900/90 hover:bg-studio-850 text-white hover:text-gold border border-white/20 hover:border-gold/50 font-display font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer shadow-lg shadow-black/40"
               >
-                <span>EXPLORE LAZER TATTOOS</span>
+                <span>EXPLORE LAZER INK STUDIO</span>
                 <ArrowRight className="w-4 h-4 text-gold transition-transform group-hover:translate-x-1" />
               </button>
             </motion.div>

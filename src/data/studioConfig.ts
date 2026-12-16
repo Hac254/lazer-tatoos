@@ -23,7 +23,7 @@ export interface StudioConfig {
 }
 
 export const STUDIO_CONFIG: StudioConfig = {
-  brandName: "LAZER TATTOOS",
+  brandName: "Lazer Ink Studio",
   ownerName: "lazer",
   logoUrl: "/images/branding/arun-tattoos-logo.jpg",
   tagline: "INK YOUR STORY.",
@@ -38,7 +38,7 @@ export const STUDIO_CONFIG: StudioConfig = {
     phone: "7207202082",
     displayPhone: "7207202082",
     whatsapp: "917207202082",
-    whatsappMessage: "Hi lazer, I would like to consult for a custom tattoo session at lazer Tattoos."
+    whatsappMessage: "Hi lazer, I would like to consult for a custom tattoo session at Lazer Ink Studio."
   },
   hours: {
     appointmentNote: "Appointments & Consultations: Call or WhatsApp 7207202082"

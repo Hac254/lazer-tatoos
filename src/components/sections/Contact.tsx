@@ -13,7 +13,7 @@ export const Contact: React.FC = () => {
         <SectionHeader
           badge="Studio Sanctuary"
           subtitle="Location & Contact"
-          title="Visit lazer Tattoos"
+          title="Visit Lazer Ink Studio"
           description="A dedicated, clean studio environment. Consultations and custom tattoo sessions are conducted by appointment."
         />
 
@@ -145,7 +145,7 @@ export const Contact: React.FC = () => {
                 </h3>
 
                 <p className="text-metal-300 text-sm leading-relaxed font-sans">
-                  Every tattoo session at lazer Tattoos is conducted in a private, focused environment. We take time to discuss the design, refine the placement, and ensure full comfort.
+                  Every tattoo session at Lazer Ink Studio is conducted in a private, focused environment. We take time to discuss the design, refine the placement, and ensure full comfort.
                 </p>
               </div>
 

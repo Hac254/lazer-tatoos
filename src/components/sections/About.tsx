@@ -41,7 +41,7 @@ export const About: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
           badge="Studio Philosophy"
-          subtitle="About Lazer Tattoos"
+          subtitle="About Lazer Ink Studio"
           title="Where Artistry Meets Permanent Identity"
           description="A dedicated tattoo studio focused on custom tattoo craftsmanship. Every piece is applied with precision, focus, and anatomical harmony."
         />

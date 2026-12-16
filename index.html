@@ -2,26 +2,46 @@
 <html lang="en" class="scroll-smooth bg-studio-950 text-metal-100">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#FFF9F0" />
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem('lazer-ink-theme');
+          const theme = savedTheme === 'light' || savedTheme === 'dark'
+            ? savedTheme
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#140B26' : '#FFF9F0');
+        } catch {
+          const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#140B26' : '#FFF9F0');
+        }
+      })();
+    </script>
+    <style>
+      html, body { background: #FFF9F0; }
+      html[data-theme='dark'], html[data-theme='dark'] body { background: #140B26; }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     
     <!-- Primary Meta Tags -->
-    <title>Lazer Tattoos | Studio & Custom Tattoo Artistry</title>
-    <meta name="title" content="lazer Tattoos | Studio & Custom Tattoo Artistry" />
-    <meta name="description" content="lazer Tattoos — Custom tattoos, fine line, blackwork, realism, and tattoo consultations. Located opposite to Gravity Gym, First Floor." />
-    <meta name="keywords" content="lazer Tattoos, Tattoo Studio, Custom Tattoos, Fine Line Tattoo, Realism Tattoo, Blackwork, Tattoo Consultation" />
-    <meta name="author" content="lazer Tattoos" />
-    <meta name="theme-color" content="#151518" />
+    <title>Lazer Ink Studio | Custom Tattoo Artistry</title>
+    <meta name="title" content="Lazer Ink Studio | Custom Tattoo Artistry" />
+    <meta name="description" content="Lazer Ink Studio — Custom tattoos, fine line, blackwork, realism, and tattoo consultations. Located opposite to Gravity Gym, First Floor." />
+    <meta name="keywords" content="Lazer Ink Studio, Tattoo Studio, Custom Tattoos, Fine Line Tattoo, Realism Tattoo, Blackwork, Tattoo Consultation" />
+    <meta name="author" content="Lazer Ink Studio" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="lazer Tattoos | Studio & Custom Tattoo Artistry" />
-    <meta property="og:description" content="Custom tattoos, fine line, blackwork, realism, and consultations at lazer Tattoos." />
+    <meta property="og:title" content="Lazer Ink Studio | Custom Tattoo Artistry" />
+    <meta property="og:description" content="Custom tattoos, fine line, blackwork, realism, and consultations at Lazer Ink Studio." />
 
     <!-- Google Fonts: Bebas Neue (Headline/Wordmark), Italiana (Editorial Luxury), Syne (Accents), Plus Jakarta Sans (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Italiana&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@500;700&family=Italiana&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   </head>
   <body class="bg-studio-950 text-metal-100 antialiased selection:bg-gold/30 selection:text-white overflow-x-hidden">
     <div id="root"></div>
