@@ -253,7 +253,7 @@ export const OwnerPage: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <a
                         href={`https://wa.me/${waPhone}?text=${encodeURIComponent(
-                          `Hi ${inq.name}, this is lazer from LAZER TATTOOS regarding your tattoo consultation request (Booking ID: ${inq.id}) for ${inq.tattooType}.`
+                          `Hi ${inq.name}, this is lazer from Lazer Ink Studio regarding your tattoo consultation request (Booking ID: ${inq.id}) for ${inq.tattooType}.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

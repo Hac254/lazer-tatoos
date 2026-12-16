@@ -38,7 +38,7 @@ function createSvg(title, subtitle, graphicSvg, gradientColors) {
   
   <text x="300" y="680" font-family="'Cinzel', serif, sans-serif" font-size="20" font-weight="bold" fill="url(#gold)" text-anchor="middle" letter-spacing="3"> + title.toUpperCase() + </text>
   <text x="300" y="710" font-family="'Inter', sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle" letter-spacing="2"> + subtitle.toUpperCase() + </text>
-  <text x="300" y="740" font-family="'Inter', sans-serif" font-size="10" fill="#475569" text-anchor="middle" letter-spacing="1">LAZER TATTOOS STUDIO ARCHIVE</text>
+  <text x="300" y="740" font-family="'Inter', sans-serif" font-size="10" fill="#475569" text-anchor="middle" letter-spacing="1">LAZER INK STUDIO ARCHIVE</text>
 </svg>;
 }
 

@@ -266,7 +266,7 @@ export const Booking: React.FC<BookingProps> = ({ prefilledStyle }) => {
   };
 
   const getWhatsAppPrefillUrl = (data: BookingSubmissionData) => {
-    const text = `Hi Lazer, I submitted a booking request on the lazer Tattoos website.
+    const text = `Hi Lazer, I submitted a booking request on the Lazer Ink Studio website.
 
 Booking ID: ${data.bookingId}
 Name: ${data.name}

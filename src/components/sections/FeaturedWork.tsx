@@ -47,7 +47,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onBookThisStyle }) =
           badge="Studio Gallery"
           subtitle="Client Portfolio"
           title="Tattoo Portfolio Archive"
-          description="Explore tattoos created at lazer Tattoos. Each piece is designed for the client."
+          description="Explore tattoos created at Lazer Ink Studio. Each piece is designed for the client."
         />
 
         {/* Category Filters */}

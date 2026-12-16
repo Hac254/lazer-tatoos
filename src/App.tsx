@@ -47,11 +47,29 @@ function AnimatedAppRoutes() {
 
 export function App() {
   const [hasEnteredStudio, setHasEnteredStudio] = useState<boolean>(() => {
-    return sessionStorage.getItem('arun_studio_entered') === 'true';
+    return sessionStorage.getItem('lazer_ink_studio_entered') === 'true' || sessionStorage.getItem('arun_studio_entered') === 'true';
   });
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#140B26' : '#FFF9F0');
+  }, [theme]);
+
+  const handleThemeToggle = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('lazer-ink-theme', nextTheme);
+    } catch {
+      // The in-memory theme still works when browser storage is unavailable.
+    }
+    setTheme(nextTheme);
+  };
 
   const handleStudioLoaded = () => {
-    sessionStorage.setItem('arun_studio_entered', 'true');
+    sessionStorage.setItem('lazer_ink_studio_entered', 'true');
     setHasEnteredStudio(true);
   };
 
@@ -68,7 +86,7 @@ export function App() {
 
       <div className="min-h-screen bg-studio-950 text-metal-100 selection:bg-gold/30 selection:text-white flex flex-col font-sans relative">
         {/* Sticky Luxury Monogram Navbar */}
-        <Navbar />
+        <Navbar theme={theme} onThemeToggle={handleThemeToggle} />
 
         {/* Animated Page Router */}
         <main className="flex-grow relative z-10">

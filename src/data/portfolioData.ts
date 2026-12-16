@@ -13,7 +13,7 @@ export interface PortfolioItem {
 
 /**
  * ==============================================================================
- * ARUN TATTOOS - REAL CLIENT PORTFOLIO ARCHIVE
+ * LAZER INK STUDIO - REAL CLIENT PORTFOLIO ARCHIVE
  * ==============================================================================
  * 
  * To add/update real tattoo photos:
@@ -77,9 +77,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     categoryLabel: "Custom Tattoos",
     placement: "Studio Session",
     sessionTime: "In-Studio",
-    description: "In-studio tattoo session at lazer Tattoos.",
+    description: "In-studio tattoo session at Lazer Ink Studio.",
     imageUrl: "/images/gallery/arun-studio-session.png",
     featured: true,
-    tags: ["Studio Session", "lazer Tattoos"]
+    tags: ["Studio Session", "Lazer Ink Studio"]
   }
 ];

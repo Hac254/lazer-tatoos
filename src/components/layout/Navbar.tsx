@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Calendar, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, Calendar, Phone, MessageCircle, Sun, Moon } from 'lucide-react';
 import { STUDIO_CONFIG } from '../../data/studioConfig';
 import { Button } from '../common/Button';
 
 interface NavbarProps {
   activeSection?: string;
+  theme: 'light' | 'dark';
+  onThemeToggle: () => void;
 }
 
 const NAV_LINKS = [
@@ -18,7 +20,7 @@ const NAV_LINKS = [
   { name: 'Contact', path: '/contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = () => {
+export const Navbar: React.FC<NavbarProps> = ({ theme, onThemeToggle }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -54,26 +56,26 @@ export const Navbar: React.FC<NavbarProps> = () => {
           : 'bg-transparent py-4 md:py-5 border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo & Wordmark */}
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-3 group shrink-0"
+          className="flex items-center gap-2 sm:gap-3 group shrink-0"
         >
           <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-gold/50 shadow-glow-gold/20 p-0.5 bg-black/60 group-hover:border-gold group-hover:scale-105 transition-all duration-300">
             <img
               src={STUDIO_CONFIG.logoUrl}
-              alt="LAZER TATTOOS"
+              alt="Lazer Ink Studio"
               className="w-full h-full object-cover rounded-full"
             />
           </div>
 
           <div className="flex flex-col">
-            <span className="font-headline text-2xl sm:text-3xl tracking-[0.06em] text-white group-hover:text-gold transition-colors uppercase leading-none">
+            <span className="font-headline text-base sm:text-3xl tracking-[0.06em] text-white group-hover:text-gold transition-colors uppercase leading-none">
               {STUDIO_CONFIG.brandName}
             </span>
-            <span className="text-[9px] uppercase tracking-[0.3em] text-metal-400 font-display font-semibold mt-0.5">
+            <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.3em] text-metal-400 font-display font-semibold mt-0.5">
               Custom Tattoo Studio
             </span>
           </div>
@@ -106,6 +108,16 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
         {/* Desktop Header Actions */}
         <div className="hidden lg:flex items-center gap-3.5">
+          <button
+            type="button"
+            onClick={onThemeToggle}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-pressed={theme === 'dark'}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            className="p-2.5 rounded-full bg-white/5 border border-white/12 text-metal-300 hover:text-gold transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
           <a
             href={`https://wa.me/${STUDIO_CONFIG.contact.whatsapp}?text=${encodeURIComponent(STUDIO_CONFIG.contact.whatsappMessage)}`}
             target="_blank"
@@ -126,13 +138,23 @@ export const Navbar: React.FC<NavbarProps> = () => {
           </Button>
         </div>
 
-        {/* Mobile Hamburger Toggle */}
-        <div className="flex items-center gap-2.5 lg:hidden">
+        {/* Mobile Header Actions */}
+        <div className="flex items-center gap-1.5 lg:hidden">
+          <button
+            type="button"
+            onClick={onThemeToggle}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-pressed={theme === 'dark'}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            className="p-2 rounded-xl bg-studio-900/80 border border-white/12 text-metal-300 hover:text-gold transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
           <Button
             size="sm"
             variant="gold"
             onClick={() => navigate('/booking')}
-            className="text-[10px] px-3.5 py-1.5 font-display"
+            className="text-[10px] px-2.5 py-1.5 font-display"
           >
             Book
           </Button>
@@ -161,7 +183,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <div className="flex items-center gap-3 pb-4 border-b border-white/12 mb-3">
               <img
                 src={STUDIO_CONFIG.logoUrl}
-                alt="LAZER TATTOOS"
+                alt="Lazer Ink Studio"
                 className="w-9 h-9 rounded-full object-cover border border-gold/40"
               />
               <div>

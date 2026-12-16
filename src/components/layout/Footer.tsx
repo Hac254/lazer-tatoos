@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
               <div className="w-12 h-12 rounded-full overflow-hidden border border-gold/40 shadow-glow-gold/15 p-0.5 bg-black/60 shrink-0">
                 <img
                   src={STUDIO_CONFIG.logoUrl}
-                  alt="LAZER TATTOOS"
+                  alt="Lazer Ink Studio"
                   className="w-full h-full object-cover rounded-full"
                 />
               </div>

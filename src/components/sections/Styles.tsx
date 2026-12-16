@@ -34,7 +34,7 @@ export const Styles: React.FC<StylesProps> = ({ onSelectStyleForBooking }) => {
           badge="Studio Services"
           subtitle="Tattoo Styles"
           title="Tattoo Disciplines & Services"
-          description="Explore the tattoo styles offered at lazer Tattoos, from custom artwork to fine line work, blackwork, realism, and cover-ups."
+          description="Explore the tattoo styles offered at Lazer Ink Studio, from custom artwork to fine line work, blackwork, realism, and cover-ups."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
