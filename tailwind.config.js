@@ -33,9 +33,9 @@ export default {
           500: 'rgb(var(--studio-500-rgb) / <alpha-value>)',
         },
         gold: {
-          light: 'rgb(var(--accent-hover-rgb) / <alpha-value>)',
-          DEFAULT: 'rgb(var(--accent-rgb) / <alpha-value>)',
-          dark: 'rgb(var(--accent-active-rgb) / <alpha-value>)',
+          light: 'rgb(var(--gold-light-rgb) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--gold-rgb) / <alpha-value>)',
+          dark: 'rgb(var(--gold-dark-rgb) / <alpha-value>)',
           muted: 'var(--gold-muted)',
         },
         crimson: {
@@ -66,7 +66,7 @@ export default {
         'gold-sheen': 'linear-gradient(90deg, var(--accent) 0%, var(--accent-hover) 50%, var(--accent) 100%)',
       },
       boxShadow: {
-        'glow-gold': '0 0 35px -5px color-mix(in srgb, var(--accent) 35%, transparent)',
+        'glow-gold': '0 0 35px -5px color-mix(in srgb, var(--gold) 35%, transparent)',
         'glow-crimson': '0 0 35px -5px var(--crimson-glow)',
         'luxury': '0 20px 40px -15px rgba(0, 0, 0, 0.55)',
         'subtle-rim': 'inset 0 1px 0 0 var(--border)',

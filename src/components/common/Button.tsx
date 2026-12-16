@@ -34,11 +34,11 @@ export const Button: React.FC<ButtonProps> = ({
   }[size];
 
   const variantStyles = {
-    primary: 'bg-accent text-accent-contrast hover:bg-accent-hover active:bg-accent-active border border-accent-hover font-semibold shadow-glow-gold/30 hover:shadow-glow-gold/50 cta-glow focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950',
-    gold: 'bg-accent text-accent-contrast hover:bg-accent-hover active:bg-accent-active border border-accent-hover font-bold shadow-glow-gold/30 hover:shadow-glow-gold/50 cta-glow focus-visible:ring-2 focus-visible:ring-accent-hover focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950',
-    secondary: 'bg-transparent text-accent border border-accent hover:bg-accent hover:text-accent-contrast active:bg-accent-active active:text-accent-contrast backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950',
-    outline: 'bg-transparent text-accent border border-accent hover:bg-accent hover:text-accent-contrast active:bg-accent-active active:text-accent-contrast backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950',
-    ghost: 'bg-transparent text-metal-300 hover:text-accent hover:bg-white/5 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950'
+    primary: 'bg-gold text-accent-contrast hover:bg-gold-light active:bg-gold-dark border border-gold-light font-semibold shadow-glow-gold/30 hover:shadow-glow-gold/50 focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950',
+    gold: 'bg-gold text-accent-contrast hover:bg-gold-light active:bg-gold-dark border border-gold-light font-bold shadow-glow-gold/30 hover:shadow-glow-gold/50 focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950',
+    secondary: 'bg-transparent text-gold border border-gold hover:bg-gold hover:text-accent-contrast active:bg-gold-dark active:text-accent-contrast backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950',
+    outline: 'bg-transparent text-gold border border-gold hover:bg-gold hover:text-accent-contrast active:bg-gold-dark active:text-accent-contrast backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950',
+    ghost: 'bg-transparent text-metal-300 hover:text-gold hover:bg-white/5 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-studio-950'
   }[variant];
 
   const baseStyles = 'relative inline-flex items-center justify-center gap-2.5 rounded-full uppercase font-display transition-all duration-300 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:grayscale-[0.3] group overflow-hidden';
