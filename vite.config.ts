@@ -8,10 +8,7 @@ export default defineConfig({
     port: 3000,
     open: true,
     host: true,
-    allowedHosts: [
-      'sb-334ik4xjt8yi.vercel.run',
-      'sb-322wa2jigw4m.vercel.run'
-    ]
+    allowedHosts: ['.vercel.run']
   },
   build: {
     target: 'esnext',
