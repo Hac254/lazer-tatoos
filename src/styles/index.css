@@ -67,6 +67,11 @@
   --crimson-rgb: 225 29 72;
   --crimson-light-rgb: 251 113 133;
   --crimson-dark-rgb: 159 18 57;
+
+  /* Social action brand colors */
+  --floating-whatsapp: #25D366;
+  --floating-tiktok: #121214;
+  --floating-icon: #ffffff;
 }
 
 @layer base {
@@ -192,5 +197,184 @@
   .bg-noise {
     background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
     background-size: 24px 24px;
+  }
+}
+
+.floating-actions {
+  position: fixed;
+  z-index: 40;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px) + var(--floating-clearance, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: floating-actions-enter 420ms ease-out 1s both;
+}
+
+.floating-action {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 9999px;
+  color: var(--floating-icon);
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.floating-action:hover {
+  transform: translateY(-2px);
+}
+
+.floating-action:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.floating-action--tiktok {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: var(--floating-tiktok);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.floating-action--whatsapp {
+  background: var(--floating-whatsapp);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  isolation: isolate;
+}
+
+.floating-action--whatsapp::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--floating-whatsapp);
+  content: '';
+  animation: floating-whatsapp-pulse 1.8s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.floating-action__icon {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: currentColor;
+}
+
+.floating-action__icon--whatsapp {
+  width: 30px;
+  height: 30px;
+  animation: floating-whatsapp-icon 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.floating-action--whatsapp:hover::before,
+.floating-action--whatsapp:focus-visible::before,
+.floating-action--whatsapp:hover .floating-action__icon,
+.floating-action--whatsapp:focus-visible .floating-action__icon {
+  animation-play-state: paused;
+}
+
+.floating-action__tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 12px;
+  transform: translate(4px, -50%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 13px/1.4 'Plus Jakarta Sans', sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .floating-action:hover .floating-action__tooltip,
+  .floating-action:focus-visible .floating-action__tooltip {
+    transform: translate(0, -50%);
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 639px) {
+  .floating-actions {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--floating-clearance, 0px));
+  }
+
+  .floating-action {
+    width: 48px;
+    height: 48px;
+  }
+
+  .floating-action__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .floating-action__icon--whatsapp {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@keyframes floating-actions-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floating-whatsapp-pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes floating-whatsapp-icon {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-actions,
+  .floating-action,
+  .floating-action::before,
+  .floating-action__icon,
+  .floating-action__tooltip {
+    animation: none;
+    transition: none;
+  }
+
+  .floating-action:hover {
+    transform: none;
   }
 }

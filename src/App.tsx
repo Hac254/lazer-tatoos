@@ -12,6 +12,7 @@ import { ContactPage } from './pages/ContactPage';
 import { OwnerPage } from './pages/OwnerPage';
 import { CustomCursor } from './components/ui/CustomCursor';
 import { StudioLoader } from './components/ui/StudioLoader';
+import { FloatingActions } from './components/ui/FloatingActions';
 
 // Helper component to scroll to top on route change
 function ScrollToTop() {
@@ -76,6 +77,7 @@ export function App() {
 
         {/* Luxury Studio Footer */}
         <Footer />
+        <FloatingActions />
       </div>
     </BrowserRouter>
   );

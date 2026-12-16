@@ -16,6 +16,9 @@ export interface StudioConfig {
     whatsapp: string;
     whatsappMessage: string;
   };
+  socials: {
+    tiktokUsername: string;
+  };
   hours: {
     appointmentNote: string;
   };
@@ -37,11 +40,14 @@ export const STUDIO_CONFIG: StudioConfig = {
   contact: {
     phone: "7207202082",
     displayPhone: "7207202082",
-    whatsapp: "917207202082",
-    whatsappMessage: "Hi lazer, I would like to consult for a custom tattoo session at lazer Tattoos."
+    whatsapp: "254726106061",
+    whatsappMessage: "Hi, I'd like to enquire about a tattoo design"
+  },
+  socials: {
+    tiktokUsername: "wafula_josh"
   },
   hours: {
-    appointmentNote: "Appointments & Consultations: Call or WhatsApp 7207202082"
+    appointmentNote: "Appointments & Consultations: Call 7207202082 or WhatsApp 254726106061"
   },
   googleSheetsWebhookUrl: (import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL || '').toString().trim()
 };
