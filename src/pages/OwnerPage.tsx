@@ -106,9 +106,9 @@ export const OwnerPage: React.FC = () => {
                 <Database className="w-5 h-5" />
               </div>
               <div>
-                <strong className="text-white block font-headline text-lg uppercase tracking-wide">Primary Database: Private Google Sheet</strong>
+                <strong className="text-white block font-headline text-lg uppercase tracking-wide">Primary Delivery: Web3Forms Email</strong>
                 <p className="text-metal-400 mt-0.5 leading-relaxed">
-                  All website booking submissions are saved directly to your private Google Sheet. Entries below are mirrored locally in this browser as an auxiliary backup.
+                  Booking submissions are delivered by email through Web3Forms. Entries below are stored only in this browser as an auxiliary local backup.
                 </p>
               </div>
             </div>

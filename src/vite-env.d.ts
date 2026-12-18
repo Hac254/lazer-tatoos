@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_STUDIO_WHATSAPP?: string;
   readonly VITE_STUDIO_ADDRESS?: string;
   readonly VITE_GOOGLE_SHEETS_WEBHOOK_URL?: string;
+  readonly VITE_WEB3FORMS_ACCESS_KEY?: string;
 }
 
 interface ImportMeta {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   Calendar,
@@ -17,6 +17,7 @@ import { SectionHeader } from '../common/SectionHeader';
 import { STUDIO_CONFIG } from '../../data/studioConfig';
 import { TATTOO_STYLES } from '../../data/stylesData';
 import { Button } from '../common/Button';
+import { submitToWeb3Forms } from '../../hooks/useWeb3Forms';
 
 export interface BookingSubmissionData {
   bookingId: string;
@@ -154,12 +155,16 @@ export const Booking: React.FC<BookingProps> = ({ prefilledStyle }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submissionInProgress = useRef(false);
+
+  const handleSubmit = async (e?: React.FormEvent | React.MouseEvent) => {
+    e?.preventDefault();
+    if (submissionInProgress.current) return;
     setSubmissionError(null);
 
     if (!validateForm()) return;
 
+    submissionInProgress.current = true;
     setIsSubmitting(true);
 
     const bookingId = generateBookingId();
@@ -176,47 +181,24 @@ export const Booking: React.FC<BookingProps> = ({ prefilledStyle }) => {
       createdAt: new Date().toISOString()
     };
 
-    const webhookUrl = STUDIO_CONFIG.googleSheetsWebhookUrl;
-
     try {
-      // 1. Send booking payload to Google Sheets Webhook if URL is configured
-      if (webhookUrl && webhookUrl.startsWith('http')) {
-        const payload = {
-          bookingId: submissionRecord.bookingId,
+      await submitToWeb3Forms({
+        formName: 'Booking & Consultation Form',
+        subject: 'Booking Request - Lazer Ink Studio',
+        fields: {
+          booking_id: submissionRecord.bookingId,
           name: submissionRecord.name,
           phone: submissionRecord.phone,
-          style: submissionRecord.tattooType,
+          tattoo_style: submissionRecord.tattooType,
           placement: submissionRecord.placement,
-          size: submissionRecord.tattooSize,
-          preferredDate: submissionRecord.preferredDate,
-          preferredTime: submissionRecord.preferredTime,
-          message: submissionRecord.description,
-          status: 'Pending'
-        };
+          estimated_size: submissionRecord.tattooSize,
+          preferred_date: submissionRecord.preferredDate,
+          preferred_time: submissionRecord.preferredTime,
+          tattoo_idea: submissionRecord.description,
+          submitted_at: submissionRecord.createdAt,
+        },
+      });
 
-        const response = await fetch(webhookUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8',
-          },
-          body: JSON.stringify(payload),
-        });
-
-        if (!response.ok && response.status !== 0) {
-          throw new Error(`Google Sheets responded with status ${response.status}`);
-        }
-
-        try {
-          const resJson = await response.json();
-          if (resJson && resJson.sheetSaved === false) {
-            throw new Error(resJson.error || 'Failed to save to Google Sheets');
-          }
-        } catch {
-          // If response is not direct JSON, status 200/ok indicates receipt
-        }
-      }
-
-      // Store in browser localStorage as auxiliary backup
       try {
         const existing = JSON.parse(localStorage.getItem('arun_tattoo_inquiries') || '[]');
         localStorage.setItem(
@@ -242,8 +224,18 @@ export const Booking: React.FC<BookingProps> = ({ prefilledStyle }) => {
         // LocalStorage fallback
       }
 
-      setIsSubmitting(false);
       setSubmittedData(submissionRecord);
+      setErrors({});
+      setFormData({
+        name: '',
+        phone: '',
+        tattooType: prefilledStyle || 'Custom Tattoos',
+        placement: PLACEMENT_OPTIONS[0],
+        tattooSize: 'Medium (5" – 7")',
+        preferredDate: '',
+        preferredTime: TIME_SLOTS[0],
+        description: '',
+      });
 
       try {
         confetti({
@@ -255,13 +247,14 @@ export const Booking: React.FC<BookingProps> = ({ prefilledStyle }) => {
       } catch {
         // Confetti fallback
       }
-
     } catch (err: unknown) {
       console.error('Booking submission error:', err);
+      setSubmissionError(err instanceof Error
+        ? err.message
+        : 'Unable to send your booking request. Please try again or contact lazer directly.');
+    } finally {
+      submissionInProgress.current = false;
       setIsSubmitting(false);
-      setSubmissionError(
-        'Something went wrong while saving your booking. Please try again or contact lazer directly.'
-      );
     }
   };
 
@@ -296,6 +289,7 @@ Concept: ${data.description}`;
         {/* ERROR STATE */}
         {submissionError && (
           <motion.div
+            role="alert"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             className="mb-8 p-6 rounded-2xl bg-crimson/10 border border-crimson/40 text-left space-y-4"
@@ -358,7 +352,7 @@ Concept: ${data.description}`;
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[10px] font-semibold uppercase tracking-[0.25em] font-display">
                 <Sparkles className="w-3.5 h-3.5" />
-                BOOKING REQUEST SAVED
+                BOOKING REQUEST SENT
               </div>
 
               <h3 className="font-headline text-4xl sm:text-5xl font-bold uppercase tracking-wide text-white">
@@ -370,8 +364,8 @@ Concept: ${data.description}`;
               </div>
 
               <p className="text-metal-300 text-sm max-w-lg mx-auto leading-relaxed pt-2 font-sans">
-                Your consultation request has been saved. <br />
-                <span className="text-metal-400">Click below to send your booking details directly to lazer on WhatsApp or call the studio.</span>
+                Your consultation request has been sent to the studio by email. <br />
+                <span className="text-metal-400">For direct follow-up, contact the studio by WhatsApp or phone.</span>
               </p>
             </div>
 
